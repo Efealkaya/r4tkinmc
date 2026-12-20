@@ -3,223 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R4TKIN Launcher // Minecraft 1.20.4</title>
+  <title>R4TKIN WEB // Oyna</title>
   <style>
     :root {
-      --bg-main: #121012;
-      --bg-card: #1c1618;
-      --bg-input: #261c20;
-      --accent: #8f2430;
-      --accent-hover: #a82b39;
+      --bg: #121012;
+      --card: #1c1618;
+      --input: #261c20;
+      --red: #8f2430;
+      --red-h: #a82b39;
       --border: #3b171c;
       --text: #f2ecee;
       --muted: #a8989e;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #241216 0%, var(--bg-main) 60%);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
       flex-direction: column;
-      gap: 14px;
     }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #f4a4ad;
-      background: rgba(143, 36, 48, 0.25);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
-    p.sub { color: var(--muted); font-size: 14px; line-height: 1.5; }
-
-    .actions {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
     }
-
-    .btn {
-      display: inline-flex;
+    .brand { font-weight: 800; letter-spacing: 0.04em; margin-right: 6px; }
+    input, button {
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+    input {
+      background: var(--input);
+      color: var(--text);
+      min-width: 150px;
+    }
+    input.wss { flex: 1; min-width: 220px; font-family: Consolas, monospace; }
+    button {
+      background: var(--red);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--red-h); }
+    button.ghost { background: var(--input); }
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 18px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: 0.15s ease;
+      padding: 16px;
+      gap: 12px;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--text);
-      flex: 1 1 220px;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-
-    .btn-secondary {
-      background: var(--bg-input);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--accent); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .mini {
-      background: var(--bg-input);
+    .panel {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 18px;
+      line-height: 1.6;
     }
-    .mini .k { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .mini .v { font-size: 14px; font-weight: 700; margin-top: 4px; font-family: Consolas, monospace; }
-
-    h2 { font-size: 15px; margin-bottom: 10px; }
-
-    ol {
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.7;
-    }
-    code {
-      background: var(--bg-input);
-      color: var(--text);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, monospace;
-      font-size: 12.5px;
-    }
-
-    .ip-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .ip-box {
+    .status { font-family: Consolas, monospace; font-size: 12.5px; color: #f4a4ad; }
+    iframe.game {
+      display: none;
+      width: 100%;
       flex: 1;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-family: Consolas, monospace;
-      font-size: 13px;
+      border: 0;
+      background: #000;
     }
-    .toast {
-      font-size: 12px;
-      color: #f4a4ad;
-      margin-top: 8px;
-      min-height: 16px;
-    }
+    body.playing .panel { display: none; }
+    body.playing iframe.game { display: block; }
+    code { background: var(--input); padding: 2px 6px; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="badge">Minecraft 1.20.4 • Python Launcher</div>
-      <h1>R4TKIN LAUNCHER</h1>
-      <p class="sub">
-        Vanilla, Fabric ve Forge destekli 1.20.4 başlatıcı. İndirip çalıştırdığında gerekli oyun ve Java 17 dosyalarını arka planda hazırlar.
+  <div class="topbar">
+    <span class="brand">R4TKIN WEB</span>
+    <input id="nick" type="text" placeholder="Kullanıcı adı" value="R4tkin" />
+    <input id="wssUrl" class="wss" type="text" placeholder="wss://kopru-adresi:port" value="" />
+    <button id="playBtn" type="button">OYUNA GİR</button>
+    <button id="backBtn" class="ghost" type="button">Ayarlar</button>
+  </div>
+
+  <div class="stage">
+    <div class="panel">
+      <h2>Tarayıcıdan Giriş</h2>
+      <p style="color:var(--muted); margin-top:6px;">
+        Bu sayfa tek başına Java 1.20.4 sunucusunu açamaz. Çalışan bir web istemcisi (örneğin repo içine koyduğun <code>client.html</code>) ve <code>wss://</code> köprüsü gerekir.
       </p>
-
-      <div class="actions">
-        <a class="btn btn-primary"
-           href="https://raw.githubusercontent.com/Efealkaya/r4tkinmc/main/1.20.4Minecraft.pyw"
-           download="1.20.4Minecraft.pyw">
-          1.20.4Minecraft.pyw İndir
-        </a>
-        <a class="btn btn-secondary"
-           href="https://github.com/Efealkaya/r4tkinmc/releases"
-           target="_blank" rel="noopener">
-          Releases (.exe)
-        </a>
-      </div>
-
-      <div class="grid">
-        <div class="mini">
-          <div class="k">Sürüm</div>
-          <div class="v">1.20.4</div>
-        </div>
-        <div class="mini">
-          <div class="k">Yükleyiciler</div>
-          <div class="v">Vanilla / Fabric / Forge</div>
-        </div>
-        <div class="mini">
-          <div class="k">Java</div>
-          <div class="v">Java 17 (Otomatik)</div>
-        </div>
-      </div>
+      <div id="status" class="status" style="margin-top:10px;">Durum: Bağlantı bekleniyor</div>
     </div>
-
-    <div class="card">
-      <h2>Nasıl Çalıştırılır?</h2>
-      <ol>
-        <li><code>1.20.4Minecraft.pyw</code> dosyasını indir ve ayrı bir klasöre koy.</li>
-        <li>Bilgisayarda <strong>Python 3</strong> kuruluysa çift tıkla; ilk açılışta <code>minecraft-launcher-lib</code> otomatik kurulur.</li>
-        <li>Kullanıcı adını, yükleyiciyi ve RAM'i seçip <strong>OYUNU BAŞLAT</strong> butonuna bas.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>Sunucu Adresi</h2>
-      <div class="ip-row">
-        <div id="serverIp" class="ip-box">r4tkin.aternos.me</div>
-        <button class="btn btn-secondary" type="button" onclick="copyIp()">Kopyala</button>
-      </div>
-      <div id="toast" class="toast"></div>
-    </div>
+    <iframe id="gameFrame" class="game" allow="fullscreen; pointer-lock"></iframe>
   </div>
 
   <script>
-    function copyIp() {
-      const ip = document.getElementById("serverIp").textContent.trim();
-      const toast = document.getElementById("toast");
-      navigator.clipboard.writeText(ip).then(() => {
-        toast.textContent = "Sunucu IP kopyalandı: " + ip;
-      }).catch(() => {
-        toast.textContent = "Kopyalanamadı, IP'yi elle seç: " + ip;
+    const CLIENT_PAGE = "client.html"; // Web istemcini repo köküne bu adla koyarsan açılır
+    const nickEl = document.getElementById("nick");
+    const wssEl = document.getElementById("wssUrl");
+    const statusEl = document.getElementById("status");
+    const frameEl = document.getElementById("gameFrame");
+
+    // Kayıtlı değerleri yükle
+    nickEl.value = localStorage.getItem("r4_nick") || "R4tkin";
+    wssEl.value = localStorage.getItem("r4_wss") || "";
+
+    function testSocket(url, timeoutMs = 4000) {
+      return new Promise((resolve) => {
+        if (!url.startsWith("wss://") && !url.startsWith("ws://")) {
+          return resolve({ ok: false, msg: "wss:// veya ws:// adresi gir." });
+        }
+        let done = false;
+        let ws;
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          try { ws.close(); } catch (_) {}
+          resolve({ ok: false, msg: "Köprü yanıt vermedi (zaman aşımı)." });
+        }, timeoutMs);
+
+        try {
+          ws = new WebSocket(url);
+          ws.onopen = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            ws.close();
+            resolve({ ok: true, msg: "Köprü erişilebilir." });
+          };
+          ws.onerror = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            resolve({ ok: false, msg: "WebSocket bağlantısı reddedildi." });
+          };
+        } catch (e) {
+          clearTimeout(timer);
+          resolve({ ok: false, msg: "Geçersiz adres." });
+        }
       });
     }
+
+    document.getElementById("playBtn").addEventListener("click", async () => {
+      const nick = (nickEl.value || "R4tkin").trim();
+      const wss = wssEl.value.trim();
+      localStorage.setItem("r4_nick", nick);
+      localStorage.setItem("r4_wss", wss);
+
+      statusEl.textContent = "Durum: Köprü kontrol ediliyor...";
+      const check = await testSocket(wss);
+      if (!check.ok) {
+        statusEl.textContent = "Durum: " + check.msg + " (İstemci yine de test edilebilir)";
+      } else {
+        statusEl.textContent = "Durum: " + check.msg;
+      }
+
+      const params = new URLSearchParams({ nick, server: wss });
+      frameEl.src = `${CLIENT_PAGE}?${params.toString()}`;
+      document.body.classList.add("playing");
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      document.body.classList.remove("playing");
+    });
   </script>
 </body>
 </html>
