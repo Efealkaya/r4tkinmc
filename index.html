@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R4TKIN Launcher // Minecraft 1.20.4</title>
+  <style>
+    :root {
+      --bg-main: #121012;
+      --bg-card: #1c1618;
+      --bg-input: #261c20;
+      --accent: #8f2430;
+      --accent-hover: #a82b39;
+      --border: #3b171c;
+      --text: #f2ecee;
+      --muted: #a8989e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #241216 0%, var(--bg-main) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f4a4ad;
+      background: rgba(143, 36, 48, 0.25);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    p.sub { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text);
+      flex: 1 1 220px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .mini .k { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .mini .v { font-size: 14px; font-weight: 700; margin-top: 4px; font-family: Consolas, monospace; }
+
+    h2 { font-size: 15px; margin-bottom: 10px; }
+
+    ol {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    code {
+      background: var(--bg-input);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    .ip-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .ip-box {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    .toast {
+      font-size: 12px;
+      color: #f4a4ad;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">Minecraft 1.20.4 • Python Launcher</div>
+      <h1>R4TKIN LAUNCHER</h1>
+      <p class="sub">
+        Vanilla, Fabric ve Forge destekli 1.20.4 başlatıcı. İndirip çalıştırdığında gerekli oyun ve Java 17 dosyalarını arka planda hazırlar.
+      </p>
+
+      <div class="actions">
+        <!-- Kendi GitHub kullanıcı adı / repo adını yaz -->
+        <a id="downloadPyw" class="btn btn-primary"
+           href="https://raw.githubusercontent.com/KULLANICI_ADI/REPO_ADI/main/1.20.4Minecraft.pyw"
+           download="1.20.4Minecraft.pyw">
+          1.20.4Minecraft.pyw İndir
+        </a>
+        <a id="releaseLink" class="btn btn-secondary"
+           href="https://github.com/KULLANICI_ADI/REPO_ADI/releases"
+           target="_blank" rel="noopener">
+          Releases (.exe)
+        </a>
+      </div>
+
+      <div class="grid">
+        <div class="mini">
+          <div class="k">Sürüm</div>
+          <div class="v">1.20.4</div>
+        </div>
+        <div class="mini">
+          <div class="k">Yükleyiciler</div>
+          <div class="v">Vanilla / Fabric / Forge</div>
+        </div>
+        <div class="mini">
+          <div class="k">Java</div>
+          <div class="v">Java 17 (Otomatik)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Nasıl Çalıştırılır?</h2>
+      <ol>
+        <li><code>1.20.4Minecraft.pyw</code> dosyasını indir ve ayrı bir klasöre koy.</li>
+        <li>Bilgisayarda <strong>Python 3</strong> kuruluysa çift tıkla; ilk açılışta <code>minecraft-launcher-lib</code> otomatik kurulur.</li>
+        <li>Kullanıcı adını, yükleyiciyi ve RAM'i seçip <strong>OYUNU BAŞLAT</strong> butonuna bas.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Sunucu Adresi</h2>
+      <div class="ip-row">
+        <div id="serverIp" class="ip-box">play.seninsunucu.com</div>
+        <button class="btn btn-secondary" type="button" onclick="copyIp()">Kopyala</button>
+      </div>
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+
+  <script>
+    function copyIp() {
+      const ip = document.getElementById("serverIp").textContent.trim();
+      const toast = document.getElementById("toast");
+      navigator.clipboard.writeText(ip).then(() => {
+        toast.textContent = "Sunucu IP kopyalandı: " + ip;
+      }).catch(() => {
+        toast.textContent = "Kopyalanamadı, IP'yi elle seç: " + ip;
+      });
+    }
+  </script>
+</body>
+</html>
